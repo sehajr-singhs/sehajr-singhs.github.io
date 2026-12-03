@@ -60,8 +60,8 @@ footer { color: var(--mute); font-size: 13px; padding: 26px 0 40px; border-top:1
   <p>We take a neural Lyapunov function trained for the lossy New England 39-bus system. It satisfies the decrease condition on 99.98% of sampled states, and 200,000 random samples find no failure, yet a neural network verifier (CROWN with branch and bound) finds real violations, and a directed search hits them 6.1% of the time. We then put the verifier inside training: first using its counterexamples as training data, then differentiating through the verified bound itself, so the network is trained to be verifiable over the whole region.</p>
   <div class="stats">
     <div class="stat"><b>99.98%</b><span>states passing by sampling, with real violations still present</span></div>
-    <div class="stat"><b>1.8</b><span>certified radius where counterexample repair stalls</span></div>
-    <div class="stat"><b>2.5</b><span>certified radius with the verifier in training, all 5 seeds</span></div>
+    <div class="stat"><b>1.8</b><span>certified side length where counterexample repair stalls</span></div>
+    <div class="stat"><b>2.5</b><span>certified side length with the verifier in training, all 5 seeds</span></div>
     <div class="stat"><b>3</b><span>independent verifiers in agreement</span></div>
   </div>
 </section>
@@ -94,9 +94,9 @@ footer { color: var(--mute); font-size: 13px; padding: 26px 0 40px; border-top:1
 
 <section>
   <h2>Results</h2>
-  <p>Generator-5 slice, five seeds. The certified radius &rho; is measured on a grid up to 2.5, the largest value tested.</p>
+  <p>Generator-5 slice, five seeds. &rho; is the side length of the certified square on the slice, measured on a grid up to 2.5, the largest value tested.</p>
   <table style="width:100%;border-collapse:collapse;font-size:15px">
-    <tr style="border-bottom:1.5px solid #111"><th style="text-align:left;padding:6px 4px">Method</th><th style="text-align:left;padding:6px 4px">Certified radius &rho;</th><th style="text-align:left;padding:6px 4px">Attack finds a violation</th></tr>
+    <tr style="border-bottom:1.5px solid #111"><th style="text-align:left;padding:6px 4px">Method</th><th style="text-align:left;padding:6px 4px">Certified side length &rho;</th><th style="text-align:left;padding:6px 4px">Attack finds a violation</th></tr>
     <tr style="border-bottom:1px solid #ddd"><td style="padding:6px 4px">Trained on samples</td><td style="padding:6px 4px">0 (certifies nothing)</td><td style="padding:6px 4px">6.1% of runs</td></tr>
     <tr style="border-bottom:1px solid #ddd"><td style="padding:6px 4px">Counterexample-guided retraining</td><td style="padding:6px 4px">1.8 &plusmn; 0.24</td><td style="padding:6px 4px">none inside the certified region</td></tr>
     <tr><td style="padding:6px 4px"><b>Certified training</b></td><td style="padding:6px 4px"><b>2.5 on all five seeds</b></td><td style="padding:6px 4px">none inside the certified region</td></tr>
