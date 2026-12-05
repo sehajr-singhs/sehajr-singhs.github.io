@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehaj Randhir Singh</title>
+<meta name="description" content="Sehaj Randhir Singh. Control and dynamics engineer in New York working on certified learned control for power grids and physical machines.">
+<style>
+  :root {
+    --bg: #ebe8e1;
+    --ink: #1a1a1a;
+    --muted: #6f6f6a;
+    --line: #d8d5cd;
+    --box: #ffffff;
+    --accent: #1a1a1a;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --mono: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 64px 28px 120px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+  .brand { font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+  nav { display: flex; gap: 20px; font-size: 13.5px; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; padding-bottom: 3px; border-bottom: 1.5px solid transparent; transition: border-color .18s ease; }
+  nav a:hover, nav a.active { border-color: var(--ink); }
+
+  .intro { font-size: 15px; line-height: 1.7; max-width: 640px; margin-bottom: 8px; }
+  .intro .tagline { margin-bottom: 18px; }
+  .intro b { font-weight: 600; }
+  .intro a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .affil { color: var(--muted); font-size: 13.5px; line-height: 1.7; margin-top: 20px; }
+  .affil a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+  .sec-label {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin: 62px 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .sec-note { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0 0 14px; max-width: 620px; }
+  .theme { font-family: var(--serif); font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin: 30px 0 4px; }
+
+  .entry { display: grid; grid-template-columns: 14px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .entry:last-child { border-bottom: none; }
+  .dot { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; margin-top: 9px; }
+  .entry.boxed { background: var(--box); border: 1px solid var(--ink); border-radius: 3px; padding: 18px 20px; margin: 10px 0; grid-template-columns: 1fr; gap: 6px; }
+  .entry.boxed .dot { display: none; }
+  .e-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .e-title { font-weight: 600; font-size: 14.5px; letter-spacing: -0.005em; }
+  .e-title a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .18s; }
+  .e-title a:hover { border-color: var(--ink); }
+  .e-meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .e-body { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-top: 5px; }
+  .e-links { margin-top: 9px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .e-links a { color: var(--ink); font-size: 12.5px; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color .18s; }
+  .e-links a:hover { border-color: var(--ink); }
+  .tag { display: inline-block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+  .tag.live { color: var(--ink); border-color: var(--ink); }
+  .tag.priv { color: var(--muted); border-color: var(--line); }
+
+  .pub { display: grid; grid-template-columns: 14px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .pub:last-child { border-bottom: none; }
+  .pub .num { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .pub-title { font-weight: 600; font-size: 14px; line-height: 1.45; }
+  .pub-venue { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+  .contact { margin-top: 20px; font-size: 14px; line-height: 1.9; }
+  .contact a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .contact .row { color: var(--muted); }
+  .contact .row b { color: var(--ink); font-weight: 600; font-variant: normal; }
+
+  footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+
+  .intro .lede { font-family: var(--serif); font-size: 18.5px; line-height: 1.4; margin-bottom: 18px; letter-spacing: -0.01em; }
+  .theme { font-family: var(--serif); font-size: 16px; font-weight: 500; margin: 26px 0 2px; }
+  .ml { list-style: none; }
+  .ml li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; }
+  .ml li:last-child { border-bottom: none; }
+  .ml li .r { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .ml a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .ml a:hover { border-color: var(--ink); }
+  details.post { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  details.post summary { cursor: pointer; list-style: none; font-family: var(--mono); font-size: 13px; font-weight: 600; line-height: 1.45; }
+  details.post summary::-webkit-details-marker { display: none; }
+  details.post summary::before { content: "+ "; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  details.post[open] summary::before { content: "\2212 "; }
+  details.post .dek { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  details.post .body { margin-top: 14px; }
+  details.post .body p { font-size: 14px; line-height: 1.75; margin-bottom: 12px; max-width: 640px; }
+  details.post .body h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 20px 0 8px; }
+  details.post .body blockquote { border-left: 2px solid var(--ink); padding-left: 14px; margin: 16px 0; font-family: var(--serif); font-size: 17px; line-height: 1.5; max-width: 600px; }
+  .go { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
+  .orgs { color: var(--ink); }
+
+  .banner { display: block; width: 72%; height: auto; margin: 0 0 4px -5.8%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .dot { width: auto; height: auto; background: none; border-radius: 0; margin-top: 0; color: var(--muted); }
+  .dot::before { content: "–"; }
+  .pub-title a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .18s; }
+  .pub-title a:hover { border-color: var(--ink); }
+  details.ms { padding: 16px 0; }
+  details.ms summary { font-weight: 400; display: grid; grid-template-columns: 14px 1fr; gap: 16px; align-items: start; font-family: var(--mono); font-size: 14px; line-height: 1.45; }
+  details.ms summary::before, details.ms[open] summary::before { content: none; }
+  details.ms summary .num { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  details.ms .pub-title { display: block; }
+  details.ms .pub-title::after { content: "  +"; color: var(--muted); font-weight: 400; }
+  details.ms[open] .pub-title::after { content: "  −"; }
+  details.ms .dek { margin-top: 3px; }
+  details.ms .body { margin: 8px 0 0 30px; }
+  details.ms .body p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 0; }
+  details.ms .body .go { margin-top: 8px; font-size: 12.5px; }
+  .rom { counter-reset: rom; }
+  .rom li { grid-template-columns: 30px 1fr auto; }
+  .rom li::before { counter-increment: rom; content: counter(rom, lower-roman) "."; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  .life { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; margin-top: 26px; }
+  .fan { position: relative; height: 290px; }
+  .fan figure { position: absolute; top: 34px; width: 148px; background: #fff; padding: 7px 7px 8px; border: 1px solid var(--line); box-shadow: 0 3px 12px rgba(0,0,0,.13); transition: transform .22s ease, box-shadow .22s ease; cursor: pointer; outline: none; }
+  .fan img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .fan figcaption { font-size: 10.5px; line-height: 1.35; color: var(--ink); text-align: center; margin-top: 7px; min-height: 28px; }
+  .fan figure:nth-child(1) { left: 0; transform: rotate(-11deg); z-index: 1; }
+  .fan figure:nth-child(2) { left: 21%; transform: rotate(-4deg) translateY(-8px); z-index: 2; }
+  .fan figure:nth-child(3) { left: 42%; transform: rotate(4deg) translateY(-8px); z-index: 3; }
+  .fan figure:nth-child(4) { left: 63%; transform: rotate(11deg); z-index: 4; }
+  .fan figure:hover, .fan figure:focus { transform: rotate(0deg) translateY(-22px) scale(1.16); z-index: 10; box-shadow: 0 12px 28px rgba(0,0,0,.24); }
+  .me { list-style: none; font-size: 13.5px; line-height: 1.6; }
+  .me li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding: 7px 0; }
+  .me li::before { content: "–"; color: var(--muted); }
+  .me i { font-style: italic; }
+
+  .res-wrap { overflow-x: auto; margin: 14px 0 6px; }
+  .res { border-collapse: collapse; width: 100%; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+  .res th { text-align: left; font-weight: 400; color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 12px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .res td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .res tr:last-child td { border-bottom: none; }
+  .res td:last-child, .res th:last-child { padding-right: 0; }
+  .res .k { color: var(--muted); }
+  .e-body p { margin-top: 10px; }
+  .e-body p:first-child { margin-top: 0; }
+  .e-body .ink { color: var(--ink); }
+  .qa { margin-top: 6px; }
+  .qa .q { font-weight: 600; font-size: 14px; margin-top: 20px; }
+  .qa .a { color: var(--muted); font-size: 13.5px; line-height: 1.65; margin-top: 4px; max-width: 640px; }
+
+  .entry.feature { border-width: 2px; padding: 22px 24px; }
+  .entry.feature .e-title { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; }
+  .entry.feature .e-body { font-size: 14px; color: var(--ink); }
+  .entry.feature .e-body p.m { color: var(--muted); }
+  .kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 4px; }
+  .stats div { border-top: 1px solid var(--ink); padding-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .stats b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--ink); }
+  details.article { background: var(--box); border: 1px solid var(--ink); border-radius: 3px; padding: 16px 20px; margin: 10px 0; }
+  details.article summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 14.5px; line-height: 1.45; }
+  details.article summary::-webkit-details-marker { display: none; }
+  details.article summary::before { content: "+ "; color: var(--muted); }
+  details.article[open] summary::before { content: "\2212 "; }
+  details.article .dek { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  details.article .body { margin-top: 14px; }
+  details.article .body p { font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+  details.article .body h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 20px 0 8px; }
+  details.article .body ul { margin: 0 0 12px 18px; font-size: 13.5px; line-height: 1.65; }
+  details.article .body li { margin-bottom: 8px; }
+  details.article .body a { color: var(--ink); }
+  .e-body ul.me a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .sassy { display: block; width: 230px; max-width: 70%; height: auto; margin: 34px 0 4px; }
+  .sassy-cap { font-size: 12px; color: var(--muted); }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } .entry.feature .e-title { font-size: 18px; } }
+  .rom .pl { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .rom .pl a { color: var(--muted); border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 560px) {
+    .life { grid-template-columns: 1fr; gap: 20px; }
+    .fan { max-width: 340px; }
+    .ml li { grid-template-columns: 1fr; gap: 2px; }
+    .rom li { grid-template-columns: 30px 1fr; }
+    .rom li .r { grid-column: 2; }
+    .intro .lede { font-size: 17px; }
+    .wrap { padding: 40px 20px 80px; }
+    .brand { font-size: 27px; }
+    header { margin-bottom: 34px; }
+    .e-meta { white-space: normal; }
+  }
+  @media (max-width: 560px) { .fan figure:nth-child(4) { left: 55%; } .fan figure:nth-child(3) { left: 37%; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <img class="banner" src="banner.jpg" alt="Sehaj Randhir Singh">
+
+  <header>
+    <nav>
+      <a href="#active" class="active">Active projects</a>
+      <a href="#work">Work</a>
+      <a href="#talks">Talks</a>
+      <a href="#pubs">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="Sehaj-Randhir-Singh-CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="#me">Off the clock</a>
+      <a href="https://github.com/sehajr-singhs" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <div class="tagline">
+      I'm a control and dynamics engineer in New York. I work with <a href="https://wenqi-cui.github.io" target="_blank" rel="noopener">Prof. Wenqi Cui's group at NYU Tandon ECE</a> on certified stability for learned grid controllers, and my first-author paper on it was accepted at NeurIPS 2026's Tackling Climate Change with ML workshop. Most of my time now goes into the interconnection queue, where new solar, storage and data centers wait years to connect: I'm building <a href="https://certified-interconnection.github.io/" target="_blank" rel="noopener">Certified Interconnection</a>, an open-source study engine that tells each project, and the whole cluster asking at once, how much the grid can take under every outage it's checked for, and sends anything it can't vouch for to the full study. I have five papers under review at the IEEE PES General Meeting 2027 and two at L4DC 2027.
+    </div>
+  </div>
+
+  <!-- ================= ACTIVE ================= -->
+  <div class="sec-label" id="active">Active projects</div>
+
+  <div class="entry boxed feature">
+    <div class="kicker">Main project &nbsp;&middot;&nbsp; 2026 &ndash; Present</div>
+    <div class="e-title">Certified Interconnection: deciding what connects to the grid, project by project and as a whole</div>
+    <div class="e-body">
+      <p>New solar, storage and data centers wait years to connect, and most never do: in PJM's own public queue data, only 24% of the requests submitted from 2008 to 2017 reached service and 72% withdrew. Grid operators now study requests in clusters, because 68% of active PJM requests sit in a county with at least five others, and projects that each fit on their own can overload the grid together.</p>
+      <p>I'm building a study engine that answers what an operator actually needs to know: how much each project can connect on its own, what the cluster can take as a whole, under every outage and season the operator checks, and which way of making room is fastest and cheapest, whether that's an upgrade, switching the network, or balancing load with flexible demand and storage. Physics stays exact, AI only predicts and ranks, and every fast answer either comes with a guarantee or goes to the full study. I reproduced PJM's cluster optimization exactly and presented the single-request version to PJM's Applied Innovation team.</p>
+      <div class="stats">
+        <div><b>34%</b>median share of the sum of its projects' individual capacities that a cluster can take together (IEEE 118-bus)</div>
+        <div><b>8,190</b>PJM generation requests analyzed from PJM's public queue file</div>
+        <div><b>0 of 989</b>wrong answers passed when certifying a published AI model on the 2,000-bus Texas grid</div>
+      </div>
+      <p class="m">Results so far are on IEEE and public synthetic grids, not a utility's real network model, which is restricted. Next: seasons and outage types, switching and flexibility options, fair cost sharing between projects, all on the 2,000-bus Texas grid with real PJM request sizes.</p>
+    </div>
+    <div class="e-links"><a href="https://certified-interconnection.github.io/" target="_blank" rel="noopener">Project site &rarr;</a><a href="https://github.com/certified-interconnection" target="_blank" rel="noopener">Code &rarr;</a><a href="share/pjm/PJM-Certified-Screen.pdf" target="_blank" rel="noopener">Slides presented to PJM &rarr;</a><a href="share/pseg/PSEG-LI-Certified-Screen-Brief.pdf" target="_blank" rel="noopener">Two-page brief &rarr;</a></div>
+  </div>
+
+  <div class="entry boxed feature">
+    <div class="kicker">With Prof. Wenqi Cui, NYU Tandon ECE &nbsp;·&nbsp; 2026 – Present</div>
+    <div class="e-title">Certified neural Lyapunov functions for the grid</div>
+    <div class="e-body">
+      <p>A learned stability function for grid frequency looked perfect by testing. It passed on 99.98% of sampled states and 200,000 random samples found nothing, but a directed search found violations 6.1% of the time. Testing visits points and a proof has to cover a region. So we put the verifier inside training: CROWN branch and bound finds the counterexamples, and the network trains through the bound until it's verifiable by construction.</p>
+      <div class="stats">
+        <div><b>ρ = 2.5</b>certified on all five seeds</div>
+        <div><b>1.8</b>where counterexample repair stalls</div>
+        <div><b>3</b>independent verifiers in agreement</div>
+      </div>
+      <p class="m">First-author paper, accepted at the Tackling Climate Change with ML workshop at NeurIPS 2026.</p>
+    </div>
+    <div class="e-links"><a href="neural-lyapunov/">Project page &rarr;</a><a href="https://openreview.net/forum?id=iAKq71lqO6" target="_blank" rel="noopener">Paper &rarr;</a><a href="share/tccml/poster/TCCML-poster-Singh-Cui.pdf" target="_blank" rel="noopener">Poster &rarr;</a><a href="share/tccml/TCCML-talk-Singh-Cui.pdf" target="_blank" rel="noopener">Slides &rarr;</a><a href="https://recorder-v3.slideslive.com/#/share?share=116446&amp;s=fd9fdaa4-98a6-4110-9763-871531f9ce8b" target="_blank" rel="noopener">Talk &rarr;</a><a href="https://github.com/sehajr-singhs/certified-training-lyapunov" target="_blank" rel="noopener">Code &rarr;</a></div>
+  </div>
+
+  <div class="entry boxed">
+    <div class="e-head">
+      <div class="e-title"><a href="https://github.com/sehajr-singhs/genco-certify" target="_blank" rel="noopener">Open source: a feasibility check for grid foundation models (OpenGridFM)</a></div>
+      <div class="e-meta">2026 – Present</div>
+    </div>
+    <div class="e-body">
+      Grid foundation models like GENCO answer a power-flow question in milliseconds, but nobody can act on an answer without knowing it's right. My check warm-starts Newton from the model's prediction and certifies it only if a true solution sits right next to it. On GENCO's published outage predictions for the 2,000-bus Texas grid, it certified 609 of 989 cases with no wrong answer passed, and the warm start halves Newton's iterations. I'm developing it with the OpenGridFM maintainers at IBM Research and Hydro-Qu&eacute;bec.
+    </div>
+    <div class="e-links"><a href="https://github.com/sehajr-singhs/genco-certify" target="_blank" rel="noopener">Code and slides &rarr;</a></div>
+  </div>
+
+  <div class="entry boxed">
+    <div class="e-head">
+      <div class="e-title">Open source: Power Grid Model</div>
+      <div class="e-meta">2026 – Present</div>
+    </div>
+    <div class="e-body">
+      Power Grid Model is the open-source power-flow solver that grid operators like Alliander run in production. What I've contributed so far:
+      <ul class="ml" style="margin-top:10px">
+        <li><span><b>IEEE 118-bus validation case, merged</b> (<a href="https://github.com/PowerGridModel/power-grid-model/pull/1720" target="_blank" rel="noopener">#1720</a>, Dec 2026). A transmission-scale case between the existing 14- and 300-bus ones, with an independent Newton-Raphson reference that pandapower and PGM both reproduce to about 1e-15 p.u. Reviewed and merged by the maintainers.</span></li>
+        <li><span><b>24-hour time-series version</b> (<a href="https://github.com/PowerGridModel/power-grid-model/pull/1739" target="_blank" rel="noopener">#1739</a>, in review). The follow-up the maintainers asked for: 24 hourly load scenarios as one batch, checked hour by hour.</span></li>
+        <li><span><b>Reproduction scripts</b> (<a href="https://github.com/sehajr-singhs/pgm-ieee118-scripts" target="_blank" rel="noopener">pgm-ieee118-scripts</a>). They rebuild both cases byte for byte from MATPOWER's case file, with the pandapower and PGM checks.</span></li>
+        <li><span><b>Custom Newton-Raphson starting point</b> (<a href="https://github.com/PowerGridModel/power-grid-model/issues/1609" target="_blank" rel="noopener">#1609</a>). A benchmark on the project's own test networks of starting from a supplied voltage, such as the last time step or a learned estimate. The maintainers plan to bring me in when they build the feature.</span></li>
+        <li><span><b>Reactive power limits</b> (<a href="https://github.com/PowerGridModel/power-grid-model/issues/1565" target="_blank" rel="noopener">#1565</a>). A reproducible case where setting generator Q limits on the 118-bus system keeps Newton-Raphson from converging from the default start.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry boxed">
+    <div class="e-head">
+      <div class="e-title"><a href="https://artofproblemsolving.com/polymath/mitprimes2026" target="_blank" rel="noopener">MIT PRIMES CrowdMath 2026: arithmetic conjectures on rational semirings</a></div>
+      <div class="e-meta">2026 – Present</div>
+    </div>
+    <div class="e-body">
+      Contributing to this year's CrowdMath, the open research project run by MIT PRIMES and Art of Problem Solving, on atomicity and irreducible divisors in rational semirings.
+    </div>
+  </div>
+
+  <details class="article">
+    <summary>Tools for a grid under AI load<span class="dek">Five projects &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp; interconnection, flexible compute, data-center UPS, transformers</span></summary>
+    <div class="body">
+      <ol class="me" style="margin-top:4px">
+        <li><span><b>A certified screen for interconnection requests.</b> How much one bus can take in 1.4 ms instead of hundreds of AC power flows, with a certificate that says which answers to trust and which to send to a full study. The single-request version of Certify or Defer. Presented to PJM's Applied Innovation team. <a href="papers/pesgm2027-certified-interconnection-screen.pdf" target="_blank" rel="noopener">Paper</a> &middot; <a href="share/pjm/PJM-Certified-Screen.pdf" target="_blank" rel="noopener">PJM slides</a>. Under review, IEEE PES GM 2027.</span></li>
+        <li><span><b>How much regulation flexible AI compute can promise.</b> Two theorems that bound it: 17.32 MW certified against a 17.34 MW provable ceiling on a 40-job pool, where naive headroom accounting overpromises by 53%. <a href="share/flex-compute/Flexible-Compute-Bound-Slides.pdf" target="_blank" rel="noopener">Slides</a> &middot; <a href="share/flex-compute/Flexible-Compute-Bound-Poster.pdf" target="_blank" rel="noopener">poster</a>.</span></li>
+        <li><span><b>A proved ramp limit for a data center's UPS.</b> A battery-backed uninterruptible power supply between the campus and the grid, with a proof that for every load profile in range the grid sees a bounded ramp and the battery never runs out, plus a sizing rule within 1.43&times; of what any controller could need. <a href="papers/pesgm2027-ups-ramp-certificate.pdf" target="_blank" rel="noopener">Paper</a> &middot; <a href="https://sehajr-singhs.github.io/ai-ups-cert/" target="_blank" rel="noopener">figures and proof</a>. Under review, IEEE PES GM 2027.</span></li>
+        <li><span><b>A fleet of those UPS batteries as grid support.</b> With &plusmn;10 MW of headroom per campus on the Kundur two-area model, verified inter-area damping goes from 0.024 to 0.106. <a href="papers/pesgm2027-ups-fleet-damping.pdf" target="_blank" rel="noopener">Paper</a>. Under review, IEEE PES GM 2027.</span></li>
+        <li><span><b>A certified thermal twin for power transformers.</b> A transformer's real limit is the hot spot inside its winding, which can't be measured in service. A multi-fidelity, physics-informed neural operator predicts the full winding temperature field in 40.8 ms (0.542 &deg;C hot-spot error on simulated designs it never saw), and a second layer turns it into a rating with interval bounds and an aging-aware dispatch. Both are simulation results; validation against measured hot-spot data is the open step. <a href="papers/pesgm2027-transformer-hotspot-operator.pdf" target="_blank" rel="noopener">Paper A</a> &middot; <a href="papers/pesgm2027-transformer-certified-rating.pdf" target="_blank" rel="noopener">Paper B</a>. Under review, IEEE PES GM 2027.</span></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="article">
+    <summary>The AI data-center boom is a people problem too<span class="dek">Article &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; who actually decides how fast the grid can grow</span></summary>
+    <div class="body">
+<p>The headline numbers are big. One estimate puts the extra electricity AI could use by 2027 at 85 to 134 TWh a year, about what a whole country uses (de Vries, 2023). PJM, the grid operator for 67 million people, came up 6,625 MW short of its reliability target in its December 2025 capacity auction, after its demand forecast jumped 5,250 MW, almost all of it data centers. The same auction cleared only 774 MW of new generation (Howland, 2025).</p>
+<h2>We've been here before</h2>
+<p>Data-center demand roughly doubled from 2000 to 2005 (U.S. EPA, 2007), then nearly flattened. U.S. growth fell to about 4% from 2010 to 2014 as servers were virtualized and cooling got better (Shehabi et al., 2016), and global data-center electricity rose only about 6% from 2010 to 2018 while computing grew many times over (Masanet et al., 2020). So demand doesn't automatically follow compute. It's also worth being careful with the forecasts: a review of 258 estimates found only 31% of their sources were peer-reviewed (Mytton &amp; Ashtine, 2022).</p>
+<h2>The bottleneck has names</h2>
+<p>What's different now is how hard it is for supply to answer. About 2,600 GW of projects are waiting to connect to U.S. grids, double the whole existing fleet. Waits are up 70% in a decade, and about 80% of requests eventually withdraw (Gorman et al., 2025). PJM's auction hit its price cap for the third straight time, at $16.4 billion, with permitting, financing and gas-turbine shortages all cited (Howland, 2025). And the wiring itself is a labor problem: electrical work is 45 to 70% of a data center's construction cost, and Microsoft's president has called the electrician shortage the number one thing slowing its U.S. expansion (Fore, 2026). Not every effect is bad. U.S. power prices mostly tracked inflation from 2019 to 2024 and fell in real terms in 31 states (Wiser et al., 2025).</p>
+<h2>The fixes are almost all technical</h2>
+<p>The best ideas so far treat AI load as something that can move: shift training to when the grid has room (Lin et al., 2024). A 256-GPU cluster in Phoenix cut its power 25% for three hours at peak and still met its service guarantees (Colangelo et al., 2026). That's real, but it doesn't touch the queue, the permit or the shortage of people who can wire a substation. Energy research has a long habit of this: across more than 4,000 articles in three major journals, social science and interviews were badly underused (Sovacool et al., 2014).</p>
+<h2>The question I'm asking</h2>
+<p>Every one of those bottlenecks is a decision somebody makes: an interconnection engineer approving a study, an electrician taking a job, a utility planner trusting a forecast, a town board voting on a permit. The technical work I do helps on one side of that: Certify or Defer is aimed at the first decision, the interconnection study. The other side is the people, and that's what my AP Research project asks: how interconnection approvals, electrician supply, utility planning and local permitting decide whether generation can keep pace with AI load in PJM through 2030.</p>
+<p style="font-size:12px;color:var(--muted)">Sources: Colangelo et al. (2026), Nature Energy; de Vries (2023), Joule; Fore (2026), Fortune; Gorman et al. (2025), Joule; Howland (2025), Utility Dive; Lin et al. (2024), ACM; Masanet et al. (2020), Science; Mytton &amp; Ashtine (2022), Joule; Shehabi et al. (2016), Lawrence Berkeley National Laboratory; Sovacool et al. (2014), Energy Research &amp; Social Science; U.S. EPA (2007), Report to Congress; Wiser et al. (2025), The Electricity Journal.</p>
+    </div>
+  </details>
+
+  <div class="entry boxed">
+    <div class="e-head">
+      <div class="e-title"><a href="operator/">Operator &middot; the Index of Operations</a></div>
+      <div class="e-meta">2026 &middot; presented to a16z Alpha</div>
+    </div>
+    <div class="e-body">
+      A machine is parts that pass energy to each other. The Index of Operations gives every part its own axes, the stator, the winding, the bearing, the housing, and reads the shape they draw together as the machine runs. When a connection stops conserving what crosses it, something is wrong there. On real physical AI datasets it catches faults that raw sensor features miss, and it barely moves when the sensors are recalibrated, which is where most monitoring quietly breaks. The control side, a Lyapunov shield that keeps the shape from moving the wrong way, is in simulation so far, and a certified controller that ages with the machine is under review at L4DC 2027. I presented Operator to Joe Garcia and the a16z Alpha Fellowship team in November 2026.
+    </div>
+    <div class="e-links"><a href="operator/">The full idea, every result, every limit and the essays &rarr;</a></div>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <div class="sec-label" id="work">Work</div>
+
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title"><a href="https://github.com/sehajr-singhs/certified-training-lyapunov" target="_blank" rel="noopener">Research Collaborator, Cui Group, NYU Tandon ECE</a></div><div class="e-meta">2026 – Present</div></div>
+      <div class="e-body">Certified neural Lyapunov functions for power-grid transient stability. Instead of repairing a learned certificate after the fact, the network is trained to be verifiable by construction by differentiating through the CROWN bound. On the lossy 39-bus model it certifies ρ = 2.5 on all five seeds where counterexample repair stalls at 1.8, verified three independent ways. I wrote the verification and training code and ran the experiments, with Prof. Cui advising; the code is public.</div>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title">Power-systems modeling, grid infrastructure</div><div class="e-meta">2025–Present</div></div>
+      <div class="e-body">Build and run power-flow simulations for grid infrastructure design, gathering and analyzing the simulation data and producing engineering reports that inform decisions such as line selection and routing. Work conducted under confidentiality, described here at the level of capability rather than client detail.</div>
+    </div>
+  </div>
+
+
+  <!-- ================= PUBLICATIONS ================= -->
+
+  <div class="sec-label" id="talks">Talks</div>
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title"><a href="share/pjm/PJM-Certified-Screen.pdf" target="_blank" rel="noopener">A certified screen for the interconnection study step</a></div><div class="e-meta">Oct 2026 &middot; PJM</div></div>
+      <div class="e-body">Presented the method to PJM's Applied Innovation team: a learned screen that answers how much a bus can take in about 1.4 ms instead of hundreds of power-flow solves, with a certificate that says which answers to trust and which to send to a full study.</div>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title">Learning Lyapunov Functions for Power System Transient Stability: Neural Verification and Retraining</div><div class="e-meta">2026 &middot; TCCML @ NeurIPS</div></div>
+      <div class="e-body">Accepted workshop paper, presented remotely.</div>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title"><a href="operator/">Operator: the Index of Operations</a></div><div class="e-meta">Nov 2026 &middot; a16z Alpha</div></div>
+      <div class="e-body">Presented Operator to Joe Garcia and the a16z Alpha Fellowship team.</div>
+    </div>
+  </div>
+  <!-- PSEG Long Island: add only once a presentation is actually scheduled.
+  <div class="entry">
+    <div class="dot"></div>
+    <div>
+      <div class="e-head"><div class="e-title">Certified screening for Long Island interconnection requests</div><div class="e-meta">2026 &middot; PSEG Long Island</div></div>
+      <div class="e-body"></div>
+    </div>
+  </div>
+  -->
+
+  <div class="sec-label" id="pubs">Publications &amp; manuscripts</div>
+  <div class="sec-note">One accepted paper, six under review, and a few unpublished manuscripts worth reading.</div>
+
+  <div class="pub">
+    <div class="num">01</div>
+    <div>
+      <div class="pub-title">Learning Lyapunov Functions for Power System Transient Stability: Neural Verification and Retraining <span class="tag live">accepted</span></div>
+      <div class="pub-venue">S. R. Singh, W. Cui &nbsp;·&nbsp; TCCML @ NeurIPS 2026 &nbsp;·&nbsp; <a href="https://openreview.net/forum?id=iAKq71lqO6" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;text-underline-offset:2px;">paper</a> &nbsp;·&nbsp; <a href="share/tccml/poster/TCCML-poster-Singh-Cui.pdf" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;text-underline-offset:2px;">poster</a> &nbsp;·&nbsp; <a href="share/tccml/TCCML-talk-Singh-Cui.pdf" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;text-underline-offset:2px;">slides</a> &nbsp;·&nbsp; <a href="https://recorder-v3.slideslive.com/#/share?share=116446&amp;s=fd9fdaa4-98a6-4110-9763-871531f9ce8b" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;text-underline-offset:2px">talk</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/certified-training-lyapunov" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;text-underline-offset:2px;">code</a></div>
+    </div>
+  </div>
+
+  <details class="post ms" open>
+    <summary><span class="num">02</span><span><span class="pub-title">IEEE PES General Meeting 2027</span><span class="dek">5 papers under review</span></span></summary>
+    <div class="body">
+  <ul class="ml rom">
+      <li><span><a href="papers/pesgm2027-transformer-hotspot-operator.pdf" target="_blank" rel="noopener">Seeing Inside the Transformer: Multi-Fidelity Physics-Informed Neural Operators for Winding Hot-Spot Fields</a></span><span class="r">under review</span></li>
+      <li><span><a href="papers/pesgm2027-transformer-certified-rating.pdf" target="_blank" rel="noopener">Proof-Carrying Transformer Ratings: Certified Hot-Spot Bounds and Aging-Aware Dispatch for Absorbing Clean Energy and AI Load</a></span><span class="r">under review</span></li>
+      <li><span><a href="papers/pesgm2027-certified-interconnection-screen.pdf" target="_blank" rel="noopener">Certified Capacity Screening for Generation Interconnection Queues</a><span class="pl"><a href="papers/pesgm2027-certified-interconnection-screen.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://certified-interconnection.github.io/#screen" target="_blank" rel="noopener">site</a></span></span><span class="r">under review</span></li>
+      <li><span><a href="papers/pesgm2027-ups-ramp-certificate.pdf" target="_blank" rel="noopener">A Proved Grid-Side Ramp Limit and Battery Sizing Rule for UPS-Buffered AI Training Campuses</a></span><span class="r">under review</span></li>
+      <li><span><a href="papers/pesgm2027-ups-fleet-damping.pdf" target="_blank" rel="noopener">Coordinated Oscillation Damping and Frequency Support from a Fleet of AI-Campus UPS Batteries with Verified Small-Signal and Nadir Bounds</a></span><span class="r">under review</span></li>
+  </ul>
+    </div>
+  </details>
+
+  <details class="post ms" open>
+    <summary><span class="num">03</span><span><span class="pub-title">L4DC 2027</span><span class="dek">1 paper under review</span></span></summary>
+    <div class="body">
+  <ul class="ml rom">
+      <li><span><a href="papers/l4dc2027-dimension-wall.pdf" target="_blank" rel="noopener">Where the Dimension Wall Is: Sound Stochastic Lyapunov Certificates with Audited Enclosures</a><span class="pl"><a href="papers/l4dc2027-dimension-wall.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://sehajr-singhs.github.io/stochastic-latent-bounds/" target="_blank" rel="noopener">site</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/stochastic-latent-bounds" target="_blank" rel="noopener">code</a></span></span><span class="r">under review</span></li>
+  </ul>
+    </div>
+  </details>
+
+  <details class="post ms">
+    <summary><span class="num">04</span><span><span class="pub-title">Unpublished manuscripts</span><span class="dek">5 selected, each with code</span></span></summary>
+    <div class="body">
+  <ul class="ml rom">
+      <li><span><a href="papers/l4dc2027-certificates-that-age.pdf" target="_blank" rel="noopener">Certificates That Age With the Machine: Context-Scheduled Convex Lyapunov Functions and Sound Interval Branch-and-Bound for Neural Control Under Degradation</a></span><span class="r">manuscript</span></li>
+      <li><span><a href="papers/certifying-voltage-headroom.pdf" target="_blank" rel="noopener">Certifying Voltage Headroom on AI-Loaded Distribution Feeders: Closed-Form and Neural Band Guarantees</a><span class="pl"><a href="papers/certifying-voltage-headroom.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://sehajr-singhs.github.io/verified-voltage-control/" target="_blank" rel="noopener">site</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/verified-voltage-control" target="_blank" rel="noopener">code</a></span></span><span class="r">grid</span></li>
+      <li><span><a href="papers/learning-the-tie-line-interface.pdf" target="_blank" rel="noopener">Learning the Tie-Line Interface: GNN Fast Screening and Learned Local P/Q Control</a><span class="pl"><a href="papers/learning-the-tie-line-interface.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://sehajr-singhs.github.io/gen-tie-grid-ai/" target="_blank" rel="noopener">site</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/gen-tie-grid-ai" target="_blank" rel="noopener">code</a></span></span><span class="r">grid</span></li>
+      <li><span><a href="papers/multi-agent-iss-certificates.pdf" target="_blank" rel="noopener">Multi-Agent ISS Certificates: Vector-Lyapunov Small-Gain Certification for Heterogeneous Swarms with Learned Dynamics</a><span class="pl"><a href="papers/multi-agent-iss-certificates.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://sehajr-singhs.github.io/multiagent-iss-certificates/" target="_blank" rel="noopener">site</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/multiagent-iss-certificates" target="_blank" rel="noopener">code</a></span></span><span class="r">certified control</span></li>
+      <li><span><a href="papers/rank-fidelity-gated-optimization.pdf" target="_blank" rel="noopener">Rank-Fidelity-Gated Optimization: Keeping Certificate Descent Safe for Learned System Components</a><span class="pl"><a href="papers/rank-fidelity-gated-optimization.pdf" target="_blank" rel="noopener">paper</a> &nbsp;·&nbsp; <a href="https://sehajr-singhs.github.io/rank-fidelity-paradox/" target="_blank" rel="noopener">site</a> &nbsp;·&nbsp; <a href="https://github.com/sehajr-singhs/rank-fidelity-paradox" target="_blank" rel="noopener">code</a></span></span><span class="r">certified control</span></li>
+  </ul>
+    </div>
+  </details>
+
+  <!-- ================= PROJECTS ================= -->
+  <div class="sec-label" id="projects">Some of my projects</div>
+  <div class="sec-note">The builds behind the work above. Each has a project page and its code.</div>
+  <details class="post ms">
+    <summary><span class="num">01</span><span><span class="pub-title">Certified thermal twin for power transformers</span></span></summary>
+    <div class="body">
+      <p>A neural operator that sees the winding hot spot in milliseconds (0.542 &deg;C error), and a certified, aging-aware rating that carries load above nameplate with 0 violations inside a calibrated bound. Two papers under review at IEEE PES GM 2027.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/transformer-thermal-twin/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/transformer-thermal-twin" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">02</span><span><span class="pub-title">Certified Interconnection</span></span></summary>
+    <div class="body">
+      <p>An open study engine for interconnection: how much each request and each cluster can connect under single and common-tower outages, which answers a fast screen can be trusted on, and what makes room. Built on Power Grid Model.</p>
+      <a class="go" href="https://certified-interconnection.github.io/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/certified-interconnection/grid-engine" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">03</span><span><span class="pub-title">Certify or reject: checking a grid foundation model</span></span></summary>
+    <div class="body">
+      <p>An AC check for GENCO's N-1 predictions on the Texas 2,000-bus grid: 609 of 989 certified, 0 false certifies against ground truth, every limit-violating state rejected.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/genco-certify/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/genco-certify" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">04</span><span><span class="pub-title">Certified voltage control for AI data centers</span></span></summary>
+    <div class="body">
+      <p>An exact certificate for a published switching-reference controller on the IEEE 33-bus feeder, and a CROWN-certified neural controller that keeps every bus in band over a whole operating box.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/verified-voltage-control/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/verified-voltage-control" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">05</span><span><span class="pub-title">A proved ramp limit for an AI UPS</span></span></summary>
+    <div class="body">
+      <p>A battery UPS controller proven, for every load profile, to hold the grid ramp to 10 MW/min and the voltage in band, by sound interval branch-and-bound over a 32-face invariant set.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/ai-ups-cert/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/ai-ups-cert" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">06</span><span><span class="pub-title">Certified training for neural Lyapunov functions</span></span></summary>
+    <div class="body">
+      <p>Trains the stability certificate through the CROWN bound so it is verifiable by construction: a certified side length of 2.5 on all five seeds vs 1.8 for counterexample repair.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/neural-lyapunov/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/certified-training-lyapunov" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">07</span><span><span class="pub-title">Compositional transient-stability certificates</span></span></summary>
+    <div class="body">
+      <p>Per-machine certificates composed on the lossy 39-bus system, why a learned scalar correction can't fix losses, and an audit of our own verifier that corrected the headline numbers.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/compositional-grid-certs/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/compositional-grid-certs" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">08</span><span><span class="pub-title">Operator: certificates that age with the machine</span></span></summary>
+    <div class="body">
+      <p>Learned controllers whose Lyapunov certificate is scheduled by temperature and wear, verified by interval branch-and-bound, with an honest seed-by-seed account of where it beats LQR and where it doesn't.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/operator/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/operator" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">09</span><span><span class="pub-title">Stochastic Lyapunov bounds</span></span></summary>
+    <div class="body">
+      <p>A sound verifier for learned stochastic dynamics: a 2,700&times; tighter It&ocirc; bound, and an audit that took the 8-D result from 65% to 0% while sampling saw nothing wrong.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/stochastic-latent-bounds/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/stochastic-latent-bounds" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">10</span><span><span class="pub-title">Learning the tie-line interface</span></span></summary>
+    <div class="body">
+      <p>A GNN screen and a learned P/Q controller at the point of interconnection on the IEEE 39-bus system, tested in the closed AC loop against IEEE 1547 volt-var.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/gen-tie-grid-ai/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/gen-tie-grid-ai" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">11</span><span><span class="pub-title">Multi-agent ISS certificates</span></span></summary>
+    <div class="body">
+      <p>Input-to-state stability certified for a swarm of trained neural agents; sound, and the only part of the analysis that sees a non-reciprocal coupling instability.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/multiagent-iss-certificates/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/multiagent-iss-certificates" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+  <details class="post ms">
+    <summary><span class="num">12</span><span><span class="pub-title">Rank fidelity</span></span></summary>
+    <div class="body">
+      <p>When it's safe to optimize against a certificate: one slack ratio with a sharp transition near 1, and a three-way design rule.</p>
+      <a class="go" href="https://sehajr-singhs.github.io/rank-fidelity-paradox/" target="_blank" rel="noopener">page &rarr;</a> &nbsp; <a class="go" href="https://github.com/sehajr-singhs/rank-fidelity-paradox" target="_blank" rel="noopener">code &rarr;</a>
+    </div>
+  </details>
+
+  <!-- ================= RECOGNITION ================= -->
+  <div class="sec-label">Recognition and academics</div>
+  <ul class="ml">
+      <li><span>Queens High School for the Sciences at York College: 4.0 GPA (95.76 transcript average), 18 APs (4 completed, 14 in progress), AP Capstone</span><span class="r">Class of 2028</span></li>
+      <li><span>Semifinalist, MIT THINK Scholars Program, top 29 of 1,042 (~3%)</span><span class="r">2026</span></li>
+      <li><span>Anthropic AI for Science program, and participant in an MIT and Anthropic study on researchers</span><span class="r">2026</span></li>
+      <li><span>Columbia University Science Honors Program, Energy Systems Engineering (Fusion Power)</span><span class="r">2026–27</span></li>
+      <li><span>Contributor, MIT PRIMES CrowdMath 2026</span><span class="r">2026</span></li>
+      <li><span>Reviewer, L4DC 2027 (Learning for Dynamics and Control)</span><span class="r">2027</span></li>
+      <li><span>Reviewer, ML4PS workshop @ NeurIPS 2026</span><span class="r">2026</span></li>
+      <li><span>QHSS Hack Club, hardware lead and hackathon software lead</span><span class="r">QHSS</span></li>
+      <li><span>QHSS robotics team, the Cardinals, mechanical engineering lead</span><span class="r">QHSS</span></li>
+  </ul>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="sec-label" id="contact">Contact</div>
+  <div class="contact">
+    <div class="row"><b>Email</b> &nbsp; <a href="mailto:sehajrsinghs@gmail.com">sehajrsinghs@gmail.com</a></div>
+    <div class="row"><b>GitHub</b> &nbsp; <a href="https://github.com/sehajr-singhs" target="_blank" rel="noopener">github.com/sehajr-singhs</a></div>
+    <div class="row"><b>LinkedIn</b> &nbsp; <a href="https://www.linkedin.com/in/sehaj-randhir-singh" target="_blank" rel="noopener">linkedin.com/in/sehaj-randhir-singh</a></div>
+    <div class="row"><b>OpenReview</b> &nbsp; <a href="https://openreview.net/profile?id=~Sehaj_Randhir_Singh2" target="_blank" rel="noopener">openreview.net/profile?id=~Sehaj_Randhir_Singh2</a></div>
+    <div class="row"><b>CV</b> &nbsp; <a href="Sehaj-Randhir-Singh-CV.pdf" target="_blank" rel="noopener">Sehaj-Randhir-Singh-CV.pdf</a></div>
+    <div class="row"><b>ORCID</b> &nbsp; <a href="https://orcid.org/0009-0002-9806-328X" target="_blank" rel="noopener">0009-0002-9806-328X</a></div>
+  </div>
+
+  <!-- ================= OFF THE CLOCK ================= -->
+  <div class="sec-label" id="me">Off the clock</div>
+  <div class="life">
+    <div class="fan">
+      <figure tabindex="0"><img src="photos/sky-gazing.jpg" alt="Sehaj as a little kid in a stroller, looking up" loading="lazy"><figcaption>baby me sky gazing</figcaption></figure>
+      <figure tabindex="0"><img src="photos/broski-2.jpg" alt="Sehaj and his brother at night" loading="lazy"><figcaption>me mewing with broski</figcaption></figure>
+      <figure tabindex="0"><img src="photos/broski-1.jpg" alt="Sehaj and his brother at night" loading="lazy"><figcaption>me messing with broski</figcaption></figure>
+      <figure tabindex="0"><img src="photos/tuff.jpg" alt="Sehaj in a beanie outdoors" loading="lazy"><figcaption>me feeling tuff</figcaption></figure>
+    </div>
+    <ul class="me">
+      <li><span>I love cha (also known as chai).</span></li>
+      <li><span>I like reading and learning about Sikhi (exploring my own interpretation beyond that of babas and false prophets). My reads right now are the <i>Dasam Granth</i> in Surindar Singh Kohli's translation and <i>Sicques, Tigers, or Thieves</i> by Amandeep Singh Madra and Parmjit Singh.</span></li>
+      <li><span>I love trail running and rock climbing.</span></li>
+      <li><span>Love dreaming about going back to Australia.</span></li>
+      <li><span>Love aesthetic doomscrolling.</span></li>
+      <li><span>I like playing RPG games through the night.</span></li>
+      <li><span>Goal is to become a hermetic man in the woods.</span></li>
+      <li><span>I know it seems like I'm a software type person, but I really like building things with my hands (I have a good number of random things and good potential products for the grid).</span></li>
+    </ul>
+  </div>
+  <img class="sassy" src="photos/sassy-the-sasquatch.png" alt="Sassy the Sasquatch" loading="lazy">
+  <div class="sassy-cap">my favorite show</div>
+
+  <footer>
+    Sehaj Randhir Singh · Research Collaborator, Cui Group, NYU Tandon ECE · QHSS Class of 2028
+  </footer>
+
+</div>
+
+<script>
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  const map = [...links].map(a => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter(x => x.el);
+  const onScroll = () => {
+    let cur = map[0];
+    for (const m of map) { if (m.el.getBoundingClientRect().top <= 120) cur = m; }
+    links.forEach(l => l.classList.remove('active'));
+    if (cur) cur.a.classList.add('active');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
