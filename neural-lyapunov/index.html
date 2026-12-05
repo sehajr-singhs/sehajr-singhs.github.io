@@ -71,7 +71,8 @@
   td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .repo { display: grid; grid-template-columns: 14px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .dot { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; margin-top: 10px; }
+  .dot { line-height: 1.6; }
+  .dot::before { content: "\2013"; }
   .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-left: 8px; }
   ol.road { margin: 10px 0 0 22px; } ol.road li { margin-bottom: 10px; max-width: 690px; }
   ul { list-style: none; margin: 8px 0; }
