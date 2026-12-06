@@ -84,6 +84,8 @@
   .dot::before { content: "\2013"; }
   .box .tag { display: block; margin-left: 0; } .box h3 { margin-bottom: 6px; } .box .stats { margin: 12px 0 4px; }
   .repo .muted { font-size: 13.5px; }
+  .repo.flush { grid-template-columns: 1fr; }
+  .gurmukhi { font-size: 19px; margin-top: 14px; font-family: "Raavi", "Noto Sans Gurmukhi", var(--serif); }
   table.papers td { padding: 9px 14px 9px 0; } table.papers td.pn { width: 38%; }
   .banner { display: block; width: 72%; height: auto; margin: 0 0 4px -5.8%;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
@@ -155,9 +157,9 @@
 
 
 <div class="sec-label" id="experience">Experience</div>
-<div class="repo"><div class="dot"></div><div><b>Research collaborator, Cui Group, NYU Tandon ECE</b><span class="tag">fall 2025 to present</span><br><span class="muted">Verification and certified training for learned grid stability certificates. I write the code and run the experiments; Prof. Wenqi Cui advises.</span></div></div>
-<div class="repo"><div class="dot"></div><div><b>Research collaboration, Siemens Technology</b><span class="tag">Dec 2026 to present</span><br><span class="muted">Certified fault ride-through for grid-forming inverters, with Dr. Ulrich M&uuml;nz: proving an inverter stays synchronized through every fault in a class, instead of testing one fault at a time.</span></div></div>
-<div class="repo"><div class="dot"></div><div><b>Power-systems modeling, grid infrastructure</b><span class="tag">2025 to present</span><br><span class="muted">Power-flow and interconnection studies in PowerGEM TARA and on the Nira Energy platform for grid infrastructure design, and the engineering reports behind decisions like line selection and routing. Held under confidentiality.</span></div></div>
+<div class="repo flush"><div><b>Research collaborator, Cui Group, NYU Tandon ECE</b><span class="tag">fall 2025 to present</span><br><span class="muted">Verification and certified training for learned grid stability certificates. I write the code and run the experiments; Prof. Wenqi Cui advises.</span></div></div>
+<div class="repo flush"><div><b>Research collaboration, Siemens Technology</b><span class="tag">Dec 2026 to present</span><br><span class="muted">Certified fault ride-through for grid-forming inverters, with Dr. Ulrich M&uuml;nz: proving an inverter stays synchronized through every fault in a class, instead of testing one fault at a time.</span></div></div>
+<div class="repo flush"><div><b>Power-systems modeling, grid infrastructure</b><span class="tag">2025 to present</span><br><span class="muted">Power-flow and interconnection studies in PowerGEM TARA and on the Nira Energy platform for grid infrastructure design, and the engineering reports behind decisions like line selection and routing. Held under confidentiality.</span></div></div>
 
 <div class="sec-label" id="papers">Papers</div>
 <div class="res-wrap"><table class="papers">
@@ -170,26 +172,22 @@
 </table></div>
 
 <div class="sec-label" id="talks">Talks</div>
-<div class="repo"><div class="dot"></div><div><b>Certified ride-through for grid-forming inverters</b><span class="tag">Siemens Technology &middot; Dec 2026</span><br><span class="muted">A research proposal to the Advanced Control and Optimization group in Princeton.</span></div></div>
-<div class="repo"><div class="dot"></div><div><b>Learning Lyapunov Functions for Power System Transient Stability</b><span class="tag">TCCML @ NeurIPS &middot; Dec 2026</span><br><span class="muted">Accepted paper, recorded talk shown at the workshop. <a href="https://recorder-v3.slideslive.com/#/share?share=116446&amp;s=fd9fdaa4-98a6-4110-9763-871531f9ce8b">Recording</a> &middot; <a href="share/tccml/TCCML-talk-Singh-Cui.pdf">slides</a></span></div></div>
-<div class="repo"><div class="dot"></div><div><b>A certified screen for the interconnection study step</b><span class="tag">PJM Applied Innovation &middot; Oct 2026</span><br><span class="muted">How much a bus can take in about 1.4 ms instead of hundreds of power-flow solves, with a certificate that says which answers to trust. <a href="share/pjm/PJM-Certified-Screen.pdf">Slides</a></span></div></div>
-<div class="repo"><div class="dot"></div><div><b>Certify or reject for GENCO</b><span class="tag">GridFM developers meeting &middot; 2026</span><br><span class="muted">The physics check on a grid foundation model's predictions, presented to the OpenGridFM developers.</span></div></div>
+<div class="repo flush"><div><b>Certified ride-through for grid-forming inverters</b><span class="tag">Siemens Technology &middot; Dec 2026</span><br><span class="muted">A research proposal to the Advanced Control and Optimization group in Princeton.</span></div></div>
+<div class="repo flush"><div><b>Learning Lyapunov Functions for Power System Transient Stability</b><span class="tag">TCCML @ NeurIPS &middot; Dec 2026</span><br><span class="muted">Accepted paper, recorded talk shown at the workshop. <a href="https://recorder-v3.slideslive.com/#/share?share=116446&amp;s=fd9fdaa4-98a6-4110-9763-871531f9ce8b">Recording</a> &middot; <a href="share/tccml/TCCML-talk-Singh-Cui.pdf">slides</a></span></div></div>
+<div class="repo flush"><div><b>A certified screen for the interconnection study step</b><span class="tag">PJM Applied Innovation &middot; Oct 2026</span><br><span class="muted">How much a bus can take in about 1.4 ms instead of hundreds of power-flow solves, with a certificate that says which answers to trust. <a href="share/pjm/PJM-Certified-Screen.pdf">Slides</a></span></div></div>
+<div class="repo flush"><div><b>Certify or reject for GENCO</b><span class="tag">GridFM developers meeting &middot; 2026</span><br><span class="muted">The physics check on a grid foundation model's predictions, presented to the OpenGridFM developers.</span></div></div>
 
 <div class="sec-label" id="projects">Projects</div>
 <h3>Trusting fast grid answers</h3>
-<div class="res-wrap"><table class="papers">
-<tr><td class="pn"><a href="https://certified-interconnection.github.io/">Certified Interconnection</a> &middot; <a href="https://github.com/certified-interconnection/grid-engine">code</a></td><td>per-request and cluster capacity under outages, with a calibrated screen that knows when to defer</td></tr>
-<tr><td class="pn"><a href="genco-certify/">Certify or reject</a> &middot; <a href="https://github.com/sehajr-singhs/genco-certify">code</a></td><td>an AC check on a grid foundation model's outage predictions: 609 of 989 certified, 0 wrong</td></tr>
-<tr><td class="pn"><a href="verified-voltage-control/">Certified voltage control</a> &middot; <a href="https://github.com/sehajr-singhs/verified-voltage-control">code</a></td><td>exact and CROWN-certified voltage guarantees for AI data centers on a distribution feeder</td></tr>
-</table></div>
+<div class="repo flush"><div><b><a href="https://certified-interconnection.github.io/">Certified Interconnection</a></b> &middot; <a href="https://github.com/certified-interconnection/grid-engine">code</a><span class="tag">main project</span><br><span class="muted">Per-request and cluster capacity under outages, with a calibrated screen that knows when to defer.</span></div></div>
+<div class="repo flush"><div><b><a href="genco-certify/">Certify or reject</a></b> &middot; <a href="https://github.com/sehajr-singhs/genco-certify">code</a><span class="tag">OpenGridFM</span><br><span class="muted">An AC check on a grid foundation model's outage predictions: 609 of 989 certified, 0 wrong.</span></div></div>
+<div class="repo flush"><div><b><a href="verified-voltage-control/">Certified voltage control</a></b> &middot; <a href="https://github.com/sehajr-singhs/verified-voltage-control">code</a><br><span class="muted">Exact and CROWN-certified voltage guarantees for AI data centers on a distribution feeder.</span></div></div>
 <h3>Proving stability</h3>
-<div class="res-wrap"><table class="papers">
-<tr><td class="pn"><a href="neural-lyapunov/">Certified training for neural Lyapunov functions</a> &middot; <a href="https://github.com/sehajr-singhs/certified-training-lyapunov">code</a></td><td>with Prof. Cui: the verifier inside training, side 2.5 on every seed vs 1.8 for counterexample repair</td></tr>
-<tr><td class="pn"><a href="https://github.com/sehajr-singhs/certified-neural-lyapunov">Certified neural Lyapunov functions</a></td><td>with Prof. Cui: the starting point, 200,000 random tests passed and a targeted search still found failures</td></tr>
-<tr><td class="pn"><a href="stochastic-latent-bounds/">Stochastic Lyapunov bounds</a> &middot; <a href="https://github.com/sehajr-singhs/stochastic-latent-bounds">code</a></td><td>a sound verifier for learned stochastic dynamics, and the audit that overturned its headline</td></tr>
-<tr><td class="pn"><a href="compositional-grid-certs/">Compositional grid certificates</a> &middot; <a href="https://github.com/sehajr-singhs/compositional-grid-certs">code</a></td><td>per-machine stability certificates on the lossy 39-bus system, and an audit of my own verifier</td></tr>
-<tr><td class="pn"><a href="operator/">Operator</a> &middot; <a href="https://github.com/sehajr-singhs/operator">code</a></td><td>stability certificates for electromechanical machines, like motors and generators, that age with the machine they control</td></tr>
-</table></div>
+<div class="repo flush"><div><b><a href="neural-lyapunov/">Certified training for neural Lyapunov functions</a></b> &middot; <a href="https://github.com/sehajr-singhs/certified-training-lyapunov">code</a><span class="tag">with Prof. Cui</span><br><span class="muted">The verifier inside training: certified side 2.5 on every seed vs 1.8 for counterexample repair.</span></div></div>
+<div class="repo flush"><div><b><a href="https://github.com/sehajr-singhs/certified-neural-lyapunov">Certified neural Lyapunov functions</a></b><span class="tag">with Prof. Cui</span><br><span class="muted">The starting point: 200,000 random tests passed and a targeted search still found failures.</span></div></div>
+<div class="repo flush"><div><b><a href="stochastic-latent-bounds/">Stochastic Lyapunov bounds</a></b> &middot; <a href="https://github.com/sehajr-singhs/stochastic-latent-bounds">code</a><br><span class="muted">A sound verifier for learned stochastic dynamics, and the audit that overturned its headline.</span></div></div>
+<div class="repo flush"><div><b><a href="compositional-grid-certs/">Compositional grid certificates</a></b> &middot; <a href="https://github.com/sehajr-singhs/compositional-grid-certs">code</a><br><span class="muted">Per-machine stability certificates on the lossy 39-bus system, and an audit of my own verifier.</span></div></div>
+<div class="repo flush"><div><b><a href="operator/">Operator</a></b> &middot; <a href="https://github.com/sehajr-singhs/operator">code</a><br><span class="muted">Stability certificates for electromechanical machines, like motors and generators, that age with the machine they control.</span></div></div>
 
 <div class="sec-label" id="oss">Open source</div>
 <p><a href="https://github.com/PowerGridModel/power-grid-model">Power Grid Model</a> is Alliander's open-source power-flow solver, part of LF Energy, which Alliander and other grid operators run in production. My contributions so far, reviewed by Alliander's maintainers:</p>
@@ -206,10 +204,10 @@
 <summary><span class="plus"></span>Recognition and academics</summary>
 <div class="rec-list">
   <div class="ri"><div><b>Queens High School for the Sciences at York College</b><span class="d">4.0 GPA (95.76 transcript average), 18 APs (4 completed, 14 in progress), AP Capstone, AP Scholar with Honor. This year: AP Research, AP Physics C, College Calculus I, APUSH, AP Macroeconomics, AP Spanish.</span></div><div class="w">Class of 2028</div></div>
-  <div class="ri"><div><b>Semifinalist, MIT THINK Scholars Program</b>, top 29 of 1,042 (~3%)<span class="d">Proposed Electric Adaptability: controllers that keep electrically driven machines stable and efficient as they age, telling thermal drift apart from mechanical wear. It became Operator.</span></div><div class="w">2026</div></div>
+  <div class="ri"><div><b>Semifinalist, MIT THINK Scholars Program</b>, top 29 of 1,042 (~3%)<span class="d">Proposed <a href="https://sehajr-singhs.github.io/ELECTRIC_ADAPTION/">Electric Adaptability</a>: an inverter-fed induction motor that models and re-tunes itself as it ages, telling thermal drift apart from mechanical wear. It became Operator. <a href="https://github.com/sehajr-singhs/ELECTRIC_ADAPTION">Proposal and code</a>.</span></div><div class="w">2026</div></div>
   <div class="ri"><div><b>Contributor, MIT PRIMES CrowdMath</b><span class="d">The open research project run by MIT PRIMES and Art of Problem Solving. This year: arithmetic conjectures on atomicity and irreducible divisors in rational semirings.</span></div><div class="w">2026</div></div>
-  <details class="more"><summary>More</summary>
   <div class="ri"><div><b>Columbia University Science Honors Program</b>, Energy Systems Engineering (Fusion Power)<span class="d">Saturday course at Columbia. Our group models tokamak plasma equilibria with TokaMaker for the MANTA fusion design.</span></div><div class="w">2026&ndash;27</div></div>
+  <details class="more"><summary>More</summary>
   <div class="ri"><div><b>Reviewer, L4DC 2027</b> (Learning for Dynamics and Control)<span class="d">Invited as a first author. Four reviews submitted.</span></div><div class="w">2027</div></div>
   <div class="ri"><div><b>Reviewer, ML4PS workshop @ NeurIPS 2026</b><span class="d">Machine Learning and the Physical Sciences.</span></div><div class="w">2026</div></div>
   <div class="ri"><div><b>Anthropic AI for Science program</b><span class="d">And a participant in an MIT and Anthropic study of how researchers work with AI.</span></div><div class="w">2026</div></div>
@@ -221,16 +219,17 @@
 </details>
 
 <div class="sec-label" id="skills">Skills</div>
-<div class="res-wrap"><table class="papers">
-<tr><td class="pn"><b>Verification and ML</b></td><td>interval branch and bound, &alpha;,&beta;-CROWN, auto_LiRPA, PyTorch, conformal prediction</td></tr>
-<tr><td class="pn"><b>Power and control</b></td><td>AC power flow, contingency analysis, Power Grid Model, pandapower, PowerGEM TARA, Nira Energy, transient and voltage stability, Lyapunov methods</td></tr>
-<tr><td class="pn"><b>Building</b></td><td>Fusion 360, Onshape, multi-material 3D printing, FTC mechanisms</td></tr>
-<tr><td class="pn"><b>Tools</b></td><td>Python, C/C++, Java, Rust, MATLAB, LaTeX, Git, Linux, Kaggle and Modal</td></tr>
-</table></div>
+<div class="repo flush"><div><b>Formal verification</b><br><span class="muted">Interval branch-and-bound with outward rounding (my own implementation), &alpha;,&beta;-CROWN and auto_LiRPA bound propagation, certified training through the bound, independent checks with dReal.</span></div></div>
+<div class="repo flush"><div><b>Power systems analysis</b><br><span class="muted">AC power flow (my own Newton-Raphson from the MATPOWER branch model), contingency analysis (N-1, common-tower, breaker faults), Power Grid Model, pandapower, PowerSyBl for PSS/E and CGMES files, PowerGEM TARA and the Nira Energy interconnection platform.</span></div></div>
+<div class="repo flush"><div><b>Control, dynamics and power electronics</b><br><span class="muted">Lyapunov and dissipativity certificates, small-signal and swing-equation analysis, grid-forming inverter control (droop, virtual synchronous machine, current limiting), converter and storage sizing (SiC half-bridge modules, LFP cells, supercapacitors), PID and feedforward tuning for FTC mechanisms.</span></div></div>
+<div class="repo flush"><div><b>Optimization, statistics and ML</b><br><span class="muted">Convex optimization, SOS and LMIs, LP and MILP with HiGHS, split conformal prediction, PyTorch, neural operators and graph neural networks.</span></div></div>
+<div class="repo flush"><div><b>Hardware and CAD</b><br><span class="muted">Fusion 360, Onshape with FeatureScript, multi-material FDM printing, FTC robot mechanisms, Science Olympiad hovercraft and electric vehicle builds sized from datasheets.</span></div></div>
+<div class="repo flush"><div><b>Languages and compute</b><br><span class="muted">Python (NumPy, SciPy, Jupyter), C/C++, Java, Rust, MATLAB, JavaScript, LaTeX, Git, Linux and Bash, large runs on Kaggle, Modal and Hugging Face.</span></div></div>
 
 <div class="sec-label" id="outside">Outside of research</div>
-<p>I love reading and learning about Sikhi in my own way. I read the primary texts in translation, so my understanding is my own and not just quotations I inherited, and I keep a running record where every claim I might repeat carries its book, edition and page. Right now that's the <i>Dasam Granth</i>, the writings associated with Guru Gobind Singh, in Surindar Singh Kohli's translation, next to <i>Sicques, Tigers, or Thieves</i>, a collection of outsiders' accounts of the Sikhs from 1606 on. The two often disagree, and recording both, without picking a winner too early, has changed what I'm willing to repeat.</p>
-<p>The line I come back to is from Pauri 28 of Japji Sahib: <i>man jeetai jag jeet</i>, conquer the mind and you conquer the world. I read it as being about mastering my own ego and need to be right before anything else. I also built <a href="https://sehajr-singhs.github.io/azaadai-web/">AzaadAI</a> with Bunga Azaadi, a tool that answers questions about the institute's writing on Sikh political and economic thought with numbered citations to the passages it used.</p>
+<p>I love reading and learning about Sikhi in my own way. Right now that's the <i>Dasam Granth</i> (Guru Gobind Singh's Granth) and <i>Sicques, Tigers, or Thieves</i>, outsiders' accounts of the Sikhs. I'm also building <a href="https://sehajr-singhs.github.io/azaadai-web/">AzaadAI</a> with Bunga Azaadi, a tool that answers questions about the institute's writing on Sikh political and economic thought with numbered citations to the passages it used.</p>
+<p class="gurmukhi" lang="pa">ਖੰਡਾ ਪ੍ਰਿਥਮੈ ਸਾਜ ਕੈ ਜਿਨ ਸਭ ਸੈਸਾਰੁ ਉਪਾਇਆ ॥</p>
+<p class="muted">First creating the Khanda (double-edged sword), He (the Creator) brought the entire universe into existence.</p>
 
 <div class="sec-label" id="contact">Contact</div>
 <div class="contact">
@@ -242,7 +241,7 @@
   <div class="row"><b>ORCID</b> &nbsp; <a href="https://orcid.org/0009-0002-9806-328X">0009-0002-9806-328X</a></div>
 </div>
 
-<footer><a href="site-og/">my original site lmao</a></footer>
+<footer><a href="site-og/">my original site:)</a></footer>
 </div>
 
 </body>
