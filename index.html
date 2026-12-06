@@ -156,6 +156,14 @@
   <div class="box"><b>Open source: OpenGridFM</b><span>A certify-or-reject check for GENCO, a grid foundation model, with the maintainers at IBM Research and Hydro-Qu&eacute;bec: 609 of 989 outage predictions certified, none wrong. <a href="genco-certify/">Page</a> &middot; <a href="https://github.com/sehajr-singhs/genco-certify">code</a></span></div>
 </div>
 
+<div class="box" style="margin-top:12px">
+  <span class="tag" style="margin-left:0">Building next &middot; planned for 2027</span>
+  <h3 style="margin-top:6px">A microgrid that proves it won't black out</h3>
+  <p>As spinning generators retire, inverters decide in a few hundred milliseconds whether a fault stays small or becomes a blackout, and in South Australia in 2016 and Britain in 2019 inverter based plants tripping during faults helped do exactly that. Today an inverter is approved because it passed a list of simulated faults. I want to replace the list with a proof. I'm planning a small 24 volt grid of three grid forming inverters and a grid emulator, where every inverter carries a certificate of which states it's guaranteed to recover from and checks it every control cycle, and a central controller checks that the certificates add up to one guarantee for the whole network and moves power away from any inverter getting close to its edge before it trips.</p>
+  <p>If inverters can prove they'll ride through faults, operators don't need to keep as many extra plants spinning and burning fuel just in case, and the grid can run closer to its real limits. In a first simulation on a public inverter model, a standard test list passed while 35 of 105 untested combinations of loading and fault depth failed, and the certificate flagged all 35 without certifying a single failing case.</p>
+  <p class="muted">Simulation only so far, on a public model with an illustrative requirement curve. The hardware is the plan, and the kit, firmware and results will be open.</p>
+</div>
+
 
 <div class="sec-label" id="experience">Experience</div>
 <div class="repo flush"><div><b>Research collaborator, Cui Group, NYU Tandon ECE</b><span class="tag">fall 2025 to present</span><br><span class="muted">Verification and certified training for learned grid stability certificates. I write the code and run the experiments; Prof. Wenqi Cui advises.</span></div></div>
