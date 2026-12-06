@@ -119,6 +119,7 @@
 
 <div class="intro">
   <p style="font-size:16px;line-height:1.75">I'm a junior at Queens High School for the Sciences in New York. I work on the power grid, mostly on one question: when a millisecond answer about the grid comes from a PINN or any other learned model, how do you know, mathematically, when it's certified to be used? I also like building things for the grid's electromechanical machines (generators, inverters and UPS systems) and the systems around them.</p>
+  <p style="font-size:16px;line-height:1.75">My research is mainly with Prof. Wenqi Cui's group at NYU Tandon ECE on certified stability for learned grid controllers, and my first-author paper on it was accepted at NeurIPS 2026's Tackling Climate Change with ML workshop. Most of my time now goes into the interconnection queue, where new solar, storage and data centers wait years to connect: I'm building Certified Interconnection, an open-source study engine that tells each project, and the whole cluster asking at once, how much the grid can take under every outage it's checked for, and sends anything it can't vouch for to the full study.</p>
 </div>
 
 <div class="sec-label" id="now">What I'm working on</div>
@@ -168,6 +169,7 @@
 <tr><td><a href="papers/l4dc2027-dimension-wall.pdf">Where the Dimension Wall Is: Sound Stochastic Lyapunov Certificates with Audited Enclosures</a>. L4DC 2027</td><td class="n">under review</td></tr>
 <tr><td><a href="papers/compositional-transient-certificates-audit.pdf">Energy-Based Transient Stability Certificates on the Lossy IEEE 39-Bus System: Composition, Learned Cross Terms, and a Soundness Audit</a></td><td class="n">manuscript</td></tr>
 <tr><td><a href="papers/l4dc2027-certificates-that-age.pdf">Certificates That Age With the Machine: Context-Scheduled Convex Lyapunov Functions and Sound Interval Branch-and-Bound</a></td><td class="n">manuscript</td></tr>
+<tr><td><a href="papers/graph-fourier-power-flow-operators.pdf">Graph-Fourier Power-Flow Operators and the Feasibility Gap in Learned Grid Control</a></td><td class="n">manuscript</td></tr>
 <tr><td><a href="papers/certifying-voltage-headroom.pdf">Certifying Voltage Headroom on AI-Loaded Distribution Feeders: Closed-Form and Neural Band Guarantees</a></td><td class="n">manuscript</td></tr>
 </table></div>
 
@@ -180,14 +182,17 @@
 <div class="sec-label" id="projects">Projects</div>
 <h3>Trusting fast grid answers</h3>
 <div class="repo flush"><div><b><a href="https://certified-interconnection.github.io/">Certified Interconnection</a></b> &middot; <a href="https://github.com/certified-interconnection/grid-engine">code</a><span class="tag">main project</span><br><span class="muted">Per-request and cluster capacity under outages, with a calibrated screen that knows when to defer.</span></div></div>
-<div class="repo flush"><div><b><a href="genco-certify/">Certify or reject</a></b> &middot; <a href="https://github.com/sehajr-singhs/genco-certify">code</a><span class="tag">OpenGridFM</span><br><span class="muted">An AC check on a grid foundation model's outage predictions: 609 of 989 certified, 0 wrong.</span></div></div>
 <div class="repo flush"><div><b><a href="verified-voltage-control/">Certified voltage control</a></b> &middot; <a href="https://github.com/sehajr-singhs/verified-voltage-control">code</a><br><span class="muted">Exact and CROWN-certified voltage guarantees for AI data centers on a distribution feeder.</span></div></div>
+<div class="repo flush"><div><b><a href="genco-certify/">Certify or reject</a></b> &middot; <a href="https://github.com/sehajr-singhs/genco-certify">code</a><span class="tag">OpenGridFM</span><br><span class="muted">An AC check on a grid foundation model's outage predictions: 609 of 989 certified, 0 wrong.</span></div></div>
+<div class="repo flush"><div><b><a href="papers/graph-fourier-power-flow-operators.pdf">Graph-Fourier power-flow operators</a></b><br><span class="muted">A learned power-flow surrogate built on the network's own Laplacian, with a shield that checks every topology action against thermal and voltage limits before it runs.</span></div></div>
 <h3>Proving stability</h3>
 <div class="repo flush"><div><b><a href="neural-lyapunov/">Certified training for neural Lyapunov functions</a></b> &middot; <a href="https://github.com/sehajr-singhs/certified-training-lyapunov">code</a><span class="tag">with Prof. Cui</span><br><span class="muted">The verifier inside training: certified side 2.5 on every seed vs 1.8 for counterexample repair.</span></div></div>
-<div class="repo flush"><div><b><a href="https://github.com/sehajr-singhs/certified-neural-lyapunov">Certified neural Lyapunov functions</a></b><span class="tag">with Prof. Cui</span><br><span class="muted">The starting point: 200,000 random tests passed and a targeted search still found failures.</span></div></div>
-<div class="repo flush"><div><b><a href="stochastic-latent-bounds/">Stochastic Lyapunov bounds</a></b> &middot; <a href="https://github.com/sehajr-singhs/stochastic-latent-bounds">code</a><br><span class="muted">A sound verifier for learned stochastic dynamics, and the audit that overturned its headline.</span></div></div>
+<div class="repo flush"><div><b><a href="https://github.com/sehajr-singhs/certified-neural-lyapunov">Certified neural Lyapunov functions</a></b><span class="tag">with Prof. Cui</span><br><span class="muted">The starting point: 200,000 random tests passed and a targeted search still found failures. Right now we're working to push the certificate up to 10 dimensions.</span></div></div>
 <div class="repo flush"><div><b><a href="compositional-grid-certs/">Compositional grid certificates</a></b> &middot; <a href="https://github.com/sehajr-singhs/compositional-grid-certs">code</a><br><span class="muted">Per-machine stability certificates on the lossy 39-bus system, and an audit of my own verifier.</span></div></div>
+<details class="more"><summary>More</summary>
+<div class="repo flush"><div><b><a href="stochastic-latent-bounds/">Stochastic Lyapunov bounds</a></b> &middot; <a href="https://github.com/sehajr-singhs/stochastic-latent-bounds">code</a><br><span class="muted">A sound verifier for learned stochastic dynamics, and the audit that overturned its headline.</span></div></div>
 <div class="repo flush"><div><b><a href="operator/">Operator</a></b> &middot; <a href="https://github.com/sehajr-singhs/operator">code</a><br><span class="muted">Stability certificates for electromechanical machines, like motors and generators, that age with the machine they control.</span></div></div>
+</details>
 
 <div class="sec-label" id="oss">Open source</div>
 <p><a href="https://github.com/PowerGridModel/power-grid-model">Power Grid Model</a> is Alliander's open-source power-flow solver, part of LF Energy, which Alliander and other grid operators run in production. My contributions so far, reviewed by Alliander's maintainers:</p>
@@ -200,7 +205,7 @@
 </ul>
 <p>With the <a href="https://github.com/gridfm">OpenGridFM</a> developers at IBM Research and Hydro-Qu&eacute;bec, I built <a href="genco-certify/">certify or reject</a>, a physics check on their GENCO grid foundation model, and presented it at their developers meeting.</p>
 
-<details class="rec" id="recognition">
+<details class="rec" id="recognition" open>
 <summary><span class="plus"></span>Recognition and academics</summary>
 <div class="rec-list">
   <div class="ri"><div><b>Queens High School for the Sciences at York College</b><span class="d">4.0 GPA (95.76 transcript average), 18 APs (4 completed, 14 in progress), AP Capstone, AP Scholar with Honor. This year: AP Research, AP Physics C, College Calculus I, APUSH, AP Macroeconomics, AP Spanish.</span></div><div class="w">Class of 2028</div></div>
@@ -221,9 +226,9 @@
 <div class="sec-label" id="skills">Skills</div>
 <div class="repo flush"><div><b>Formal verification</b><br><span class="muted">Interval branch-and-bound with outward rounding (my own implementation), &alpha;,&beta;-CROWN and auto_LiRPA bound propagation, certified training through the bound, independent checks with dReal.</span></div></div>
 <div class="repo flush"><div><b>Power systems analysis</b><br><span class="muted">AC power flow (my own Newton-Raphson from the MATPOWER branch model), contingency analysis (N-1, common-tower, breaker faults), Power Grid Model, pandapower, PowerSyBl for PSS/E and CGMES files, PowerGEM TARA and the Nira Energy interconnection platform.</span></div></div>
-<div class="repo flush"><div><b>Control, dynamics and power electronics</b><br><span class="muted">Lyapunov and dissipativity certificates, small-signal and swing-equation analysis, grid-forming inverter control (droop, virtual synchronous machine, current limiting), converter and storage sizing (SiC half-bridge modules, LFP cells, supercapacitors), PID and feedforward tuning for FTC mechanisms.</span></div></div>
+<div class="repo flush"><div><b>Control and dynamics</b><br><span class="muted">Lyapunov and dissipativity certificates, small-signal and swing-equation analysis, grid-forming inverter control (droop, virtual synchronous machine, current limiting), PID and feedforward control.</span></div></div>
 <div class="repo flush"><div><b>Optimization, statistics and ML</b><br><span class="muted">Convex optimization, SOS and LMIs, LP and MILP with HiGHS, split conformal prediction, PyTorch, neural operators and graph neural networks.</span></div></div>
-<div class="repo flush"><div><b>Hardware and CAD</b><br><span class="muted">Fusion 360, Onshape with FeatureScript, multi-material FDM printing, FTC robot mechanisms, Science Olympiad hovercraft and electric vehicle builds sized from datasheets.</span></div></div>
+<div class="repo flush"><div><b>Power engineering and electronics</b><br><span class="muted">Power electronics for the grid: inverters and converters, battery and supercapacitor storage sizing, SiC converter design. Hands-on electronics: soldering, building and debugging circuits, and CAD in Fusion 360 and Onshape.</span></div></div>
 <div class="repo flush"><div><b>Languages and compute</b><br><span class="muted">Python (NumPy, SciPy, Jupyter), C/C++, Java, Rust, MATLAB, JavaScript, LaTeX, Git, Linux and Bash, large runs on Kaggle, Modal and Hugging Face.</span></div></div>
 
 <div class="sec-label" id="outside">Outside of research</div>
