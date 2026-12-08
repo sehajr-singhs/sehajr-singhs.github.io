@@ -280,7 +280,7 @@
       Power Grid Model is the open-source power-flow solver that grid operators like Alliander run in production. What I've contributed so far:
       <ul class="ml" style="margin-top:10px">
         <li><span><b>IEEE 118-bus validation case, merged</b> (<a href="https://github.com/PowerGridModel/power-grid-model/pull/1720" target="_blank" rel="noopener">#1720</a>, Dec 2026). A transmission-scale case between the existing 14- and 300-bus ones, with an independent Newton-Raphson reference that pandapower and PGM both reproduce to about 1e-15 p.u. Reviewed and merged by the maintainers.</span></li>
-        <li><span><b>24-hour time-series version</b> (<a href="https://github.com/PowerGridModel/power-grid-model/pull/1739" target="_blank" rel="noopener">#1739</a>, in review). The follow-up the maintainers asked for: 24 hourly load scenarios as one batch, checked hour by hour.</span></li>
+        <li><span><b>24-hour time-series version</b> (<a href="https://github.com/PowerGridModel/power-grid-model/pull/1739" target="_blank" rel="noopener">#1739</a>, merged December 7, 2026). The follow-up the maintainers asked for: 24 hourly load scenarios as one batch, checked hour by hour.</span></li>
         <li><span><b>Reproduction scripts</b> (<a href="https://github.com/sehajr-singhs/pgm-ieee118-scripts" target="_blank" rel="noopener">pgm-ieee118-scripts</a>). They rebuild both cases byte for byte from MATPOWER's case file, with the pandapower and PGM checks.</span></li>
         <li><span><b>Custom Newton-Raphson starting point</b> (<a href="https://github.com/PowerGridModel/power-grid-model/issues/1609" target="_blank" rel="noopener">#1609</a>). A benchmark on the project's own test networks of starting from a supplied voltage, such as the last time step or a learned estimate. The maintainers plan to bring me in when they build the feature.</span></li>
         <li><span><b>Reactive power limits</b> (<a href="https://github.com/PowerGridModel/power-grid-model/issues/1565" target="_blank" rel="noopener">#1565</a>). A reproducible case where setting generator Q limits on the 118-bus system keeps Newton-Raphson from converging from the default start.</span></li>
@@ -528,7 +528,7 @@
   <!-- ================= RECOGNITION ================= -->
   <div class="sec-label">Recognition and academics</div>
   <ul class="ml">
-      <li><span>Queens High School for the Sciences at York College: 4.0 GPA (95.76 transcript average), 18 APs (4 completed, 14 in progress), AP Capstone</span><span class="r">Class of 2028</span></li>
+      <li><span>Queens High School for the Sciences at York College: 4.0 GPA (95.76 transcript average), AP Scholar with Honor, AP Capstone</span><span class="r">Class of 2028</span></li>
       <li><span>Semifinalist, MIT THINK Scholars Program, top 29 of 1,042 (~3%)</span><span class="r">2026</span></li>
       <li><span>Anthropic AI for Science program, and participant in an MIT and Anthropic study on researchers</span><span class="r">2026</span></li>
       <li><span>Columbia University Science Honors Program, Energy Systems Engineering (Fusion Power)</span><span class="r">2026–27</span></li>
