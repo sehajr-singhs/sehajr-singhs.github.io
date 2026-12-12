@@ -96,7 +96,7 @@
 
 <div class="intro">
   <p class="lede">Proving that a learned stability certificate for the power grid holds over a whole region, not just at the points a test visited.</p>
-  <p class="muted" style="font-size:14px">Sehaj Randhir Singh and <a href="https://wenqi-cui.github.io">Wenqi Cui</a> (NYU Tandon). Tackling Climate Change with Machine Learning workshop, NeurIPS 2026, accepted and presented December 11, 2026 (recorded talk).</p>
+  <p class="muted" style="font-size:14px">Sehaj Randhir Singh and <a href="https://wenqi-cui.github.io">Wenqi Cui</a> (NYU Tandon). Tackling Climate Change with Machine Learning workshop, NeurIPS 2026, accepted and presented December 11, 2026 (recorded talk and virtual poster session).</p>
   <p>As more of the grid runs on inverters and learned controllers, operators need to know a controller will bring the system back after a disturbance. A Lyapunov function proves that, and recent work learns one with a neural network. But a learned function is usually checked by sampling, and sampling only visits points, while a stability proof has to cover a region. We found that a learned certificate that passed every random test was still wrong, then put a sound verifier inside training so the network is trained to be provable.</p>
   <p><b>Testing visits points. A proof covers the region. Train against the proof.</b></p>
   <div class="stats">
